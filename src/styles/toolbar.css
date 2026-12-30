@@ -1,0 +1,138 @@
+/* Toolbar, buttons and icons. */
+.rim-toolbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rim-border);
+  background: var(--rim-surface);
+}
+
+.rim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.rim-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.rim-root .rim-button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rim-root .rim-button:hover:not(:disabled, [aria-pressed='true']) {
+  background: var(--rim-hover);
+}
+
+.rim-root .rim-button[aria-pressed='true'] {
+  background: var(--rim-accent);
+  color: var(--rim-accent-fg);
+}
+
+.rim-root button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rim-root button:focus-visible,
+.rim-stage:focus-visible {
+  outline: 2px solid var(--rim-accent);
+  outline-offset: -2px;
+}
+
+.rim-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rim-root .rim-swatch {
+  width: 28px;
+}
+
+.rim-swatch span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgb(127 127 127 / 45%);
+}
+
+.rim-root .rim-swatch[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--rim-accent);
+}
+
+.rim-width span {
+  width: 18px;
+  height: 2px;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+.rim-width span[data-level='1'] {
+  height: 4px;
+}
+
+.rim-width span[data-level='2'] {
+  height: 7px;
+}
+
+.rim-root .rim-save {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin: 0 0 0 auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--rim-accent);
+  color: var(--rim-accent-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rim-error {
+  padding: 6px 12px;
+  color: var(--rim-danger);
+  border-bottom: 1px solid var(--rim-border);
+}
+
+/* Narrow editors keep one scrolling row, so the canvas does not lose height. */
+@container rim (max-width: 480px) {
+  .rim-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 28px;
+    scrollbar-width: none;
+    /* The fade hints that there is more to scroll to. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .rim-group {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+}

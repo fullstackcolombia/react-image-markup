@@ -1,0 +1,8 @@
+/*
+ * @fullstackcolombia/react-image-markup
+ * Override any --rim-* variable on .rim-root (or your own class) to restyle the editor.
+ * `:where` keeps specificity at zero so your rules win.
+ */
+@import './styles/theme.css';
+@import './styles/toolbar.css';
+@import './styles/stage.css';

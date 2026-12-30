@@ -1,0 +1,79 @@
+/* Theme variables and box model. */
+:where(.rim-root) {
+  --rim-bg: #ffffff;
+  --rim-surface: #f6f8fa;
+  --rim-stage: #eceef1;
+  --rim-fg: #1f2328;
+  --rim-muted: #59636e;
+  --rim-border: #d8dee4;
+  --rim-hover: #eaeef2;
+  --rim-accent: #2563eb;
+  --rim-accent-fg: #ffffff;
+  --rim-danger: #c62a2f;
+  --rim-radius: 10px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  container: rim / inline-size;
+  border: 1px solid var(--rim-border);
+  border-radius: var(--rim-radius);
+  background: var(--rim-bg);
+  color: var(--rim-fg);
+  font:
+    14px/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color-scheme: light;
+}
+
+:where(.rim-root[data-theme='dark']) {
+  --rim-bg: #15181d;
+  --rim-surface: #1c2027;
+  --rim-stage: #0d0f13;
+  --rim-fg: #e6edf3;
+  --rim-muted: #9aa4b2;
+  --rim-border: #30363d;
+  --rim-hover: #2a3038;
+  --rim-accent: #4c8dff;
+  --rim-accent-fg: #0b1220;
+  --rim-danger: #ff8589;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.rim-root[data-theme='auto']) {
+    --rim-bg: #15181d;
+    --rim-surface: #1c2027;
+    --rim-stage: #0d0f13;
+    --rim-fg: #e6edf3;
+    --rim-muted: #9aa4b2;
+    --rim-border: #30363d;
+    --rim-hover: #2a3038;
+    --rim-accent: #4c8dff;
+    --rim-accent-fg: #0b1220;
+    --rim-danger: #ff8589;
+    color-scheme: dark;
+  }
+}
+
+.rim-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rim-root *,
+.rim-root *::before,
+.rim-root *::after {
+  box-sizing: border-box;
+}
