@@ -1,32 +1,76 @@
-# react-image-markup
+# react-image-markup 🖍️
+
+**A complete image annotation editor for React.** Add arrows, text, shapes and numbered steps, hide
+sensitive data, crop and rotate, then export the result or save it as JSON to edit it again later.
 
 [![npm version](https://img.shields.io/npm/v/@fullstackcolombia/react-image-markup)](https://www.npmjs.com/package/@fullstackcolombia/react-image-markup)
-[![license](https://img.shields.io/npm/l/@fullstackcolombia/react-image-markup)](./LICENSE)
-![types included](https://img.shields.io/badge/types-included-blue)
-![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![license](https://img.shields.io/npm/l/@fullstackcolombia/react-image-markup)](https://www.npmjs.com/package/@fullstackcolombia/react-image-markup)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
+![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-Annotate images in React: arrows, text, shapes, numbered steps, redaction and cropping.
-**MIT licensed, no watermark, zero dependencies.**
+![Editor with an arrow, a box, a note, numbered steps and a redacted figure](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.1/docs/preview.png)
 
-[Español](https://github.com/fullstackcolombia/react-image-markup/blob/main/README.es.md)
+MIT licensed. No watermark, no account, no runtime dependencies.
+Documentación en español: [README.es.md](https://github.com/fullstackcolombia/react-image-markup/blob/main/README.es.md)
 
-![The editor with an arrow, a box, a note and a redacted figure](https://raw.githubusercontent.com/fullstackcolombia/react-image-markup/main/docs/preview.png)
+## 📚 Contents
 
-## Why
+- [Features](#-features)
+- [Installation](#-installation)
+- [Quick start](#-quick-start)
+- [Tools](#-tools)
+- [Usage examples](#-usage-examples)
+- [Next.js](#-nextjs-app-router)
+- [API reference](#-api-reference)
+- [The markup document](#-the-markup-document)
+- [Hiding sensitive data](#-hiding-sensitive-data)
+- [Images from another origin](#-images-from-another-origin)
+- [Theming](#-theming)
+- [Languages](#-languages)
+- [Keyboard shortcuts](#-keyboard-shortcuts)
+- [Troubleshooting](#-troubleshooting)
+- [Migrating from marker.js 2](#-migrating-from-markerjs-2)
 
-- **What you see is what you export.** Screen and export share the same renderer.
-- **Annotations stay editable.** They are plain JSON: store them in your database and open them again later.
-- **Redaction you can trust.** The exported pixels are replaced by a solid, opaque block.
-- **Ready to use.** Toolbar, undo/redo, zoom, touch, keyboard, light and dark themes, English and Spanish.
-- **Typed and SSR safe.** Written in TypeScript; works with React 18 and 19, Next.js and Vite.
+## ✨ Features
 
-## Install
+- 🏹 **11 tools plus rotation**: arrow, line, rectangle, ellipse, pen, highlighter, text, numbered steps, redact, pixelate and crop
+- 🖼️ **What you see is what you export**: the screen and the exported file share the same renderer
+- 💾 **Editable annotations**: plain JSON that you can store in any database and open again
+- 🔒 **Real redaction**: the exported pixels are replaced by a solid, opaque block
+- ↩️ **Undo and redo**, zoom, pan and pinch
+- ⌨️ **Keyboard support**: a shortcut for every tool and screen reader announcements
+- 🌗 **Light, dark and automatic themes**, customizable with CSS variables
+- 🌍 **English and Spanish** included; every text can be replaced
+- 🎯 **Written in TypeScript**, with ESM, CommonJS and type definitions
+- ⚡ **SSR safe**: works with Next.js, Vite and any React 18 or 19 setup
+
+**Common uses:** bug reports and support tickets, design reviews, inspection photos, step-by-step
+guides, and hiding personal data before sharing a screenshot.
+
+## 📦 Installation
 
 ```bash
 npm install @fullstackcolombia/react-image-markup
 ```
 
-## Quick start
+```bash
+yarn add @fullstackcolombia/react-image-markup
+```
+
+```bash
+pnpm add @fullstackcolombia/react-image-markup
+```
+
+Then import the stylesheet **once** in your app, for example in `main.tsx` or `app/layout.tsx`:
+
+```tsx
+import '@fullstackcolombia/react-image-markup/styles.css';
+```
+
+You do not need Tailwind or any other CSS framework.
+
+## 🚀 Quick start
 
 ```tsx
 import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
@@ -36,136 +80,362 @@ export function Screenshot() {
   return (
     <ImageMarkup
       src="/screenshot.png"
-      onSave={async ({ blob, document }) => {
-        const body = new FormData();
-        body.append('image', blob, 'annotated.png');
-        body.append('markup', JSON.stringify(document));
-        await fetch('/api/screenshots', { method: 'POST', body });
+      onSave={({ blob, document }) => {
+        console.log(blob); // the annotated image, ready to upload
+        console.log(document); // the annotations, ready to store as JSON
       }}
     />
   );
 }
 ```
 
-The Save button is disabled while the promise returned by `onSave` is pending.
+That is a full editor: toolbar, colors, undo/redo, zoom and a Save button.
 
-## Examples
+## 🧰 Tools
 
-### Let the user pick an image
+| Tool | `ToolId` | Key | What it does |
+|---|---|---|---|
+| Select | `select` | `V` | Move, resize, restyle, duplicate or delete shapes |
+| Arrow | `arrow` | `A` | Points at something |
+| Line | `line` | `L` | Straight line |
+| Rectangle | `rect` | `R` | Outlined or filled box |
+| Ellipse | `ellipse` | `O` | Outlined or filled ellipse |
+| Pen | `pen` | `P` | Freehand drawing |
+| Highlighter | `highlighter` | `H` | Translucent marker |
+| Text | `text` | `T` | Multi-line notes, with an optional background |
+| Numbered step | `step` | `N` | Numbered circles for step-by-step guides |
+| Redact | `redact` | `B` | Solid block that hides data in the exported image |
+| Pixelate | `pixelate` | `X` | Visual effect only, [not for sensitive data](#-hiding-sensitive-data) |
+| Crop | `crop` | `C` | Crops the image; also adds the Rotate 90° button |
+
+## 📖 Usage examples
+
+Every example assumes that the stylesheet is already imported.
+
+### 1. Upload the annotated image
+
+Return a promise from `onSave` and the Save button stays disabled until it finishes. If it rejects,
+the editor shows an error message and calls `onError`.
+
+```tsx
+import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
+
+export function UploadExample() {
+  return (
+    <ImageMarkup
+      src="/screenshot.png"
+      exportOptions={{ type: 'image/webp', quality: 0.9, maxWidth: 1600 }}
+      onSave={async ({ blob, document }) => {
+        const body = new FormData();
+        body.append('image', blob, 'annotated.webp');
+        body.append('markup', JSON.stringify(document));
+
+        const response = await fetch('/api/screenshots', { method: 'POST', body });
+        if (!response.ok) throw new Error('Upload failed');
+      }}
+      onError={(error) => console.error(error)}
+    />
+  );
+}
+```
+
+### 2. Let people pick an image
+
+`src` accepts a URL, a data URL, a `File` or a `Blob`.
 
 ```tsx
 import { useState } from 'react';
 import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
 
-export function Picker() {
+export function FilePickerExample() {
   const [file, setFile] = useState<File | null>(null);
-  return file ? (
-    <ImageMarkup src={file} />
-  ) : (
-    <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-  );
+
+  if (!file) {
+    return (
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+      />
+    );
+  }
+
+  return <ImageMarkup src={file} />;
 }
 ```
 
-### Save and edit again later
+### 3. Paste a screenshot from the clipboard
+
+```tsx
+import { useEffect, useState } from 'react';
+import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
+
+export function PasteExample() {
+  const [image, setImage] = useState<File | null>(null);
+
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const file = event.clipboardData?.files[0];
+      if (file?.type.startsWith('image/')) setImage(file);
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
+  return image ? <ImageMarkup src={image} /> : <p>Press Ctrl+V to paste a screenshot</p>;
+}
+```
+
+### 4. Save the annotations and edit them later
+
+Keep the original image and the document. When you load them again, every shape is still editable.
 
 ```tsx
 import { useState } from 'react';
 import { ImageMarkup, type MarkupDocument } from '@fullstackcolombia/react-image-markup';
 
-export function Editor({ src, saved }: { src: string; saved: MarkupDocument }) {
+interface Props {
+  src: string;
+  saved: MarkupDocument;
+  onAutosave: (markup: MarkupDocument) => void;
+}
+
+export function EditLaterExample({ src, saved, onAutosave }: Props) {
   const [markup, setMarkup] = useState(saved);
-  return <ImageMarkup src={src} value={markup} onChange={setMarkup} />;
+
+  return (
+    <ImageMarkup
+      src={src}
+      value={markup}
+      onChange={(next) => {
+        setMarkup(next);
+        onAutosave(next);
+      }}
+    />
+  );
 }
 ```
 
-`onChange` fires once per finished action, not on every pointer move. Use `defaultValue` instead of
-`value` if you do not need to control it.
+`onChange` fires once per finished action, not on every pointer move. If you only need a starting
+point, use `defaultValue` instead of `value`.
 
-### Only the tools you need
+### 5. Show only some tools
+
+The toolbar follows the order of your list. This one is made to hide data:
 
 ```tsx
 import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
 
-export const Redactor = () => (
-  <ImageMarkup src="/invoice.png" tools={['select', 'redact', 'crop']} defaultTool="redact" />
-);
+export function RedactionExample() {
+  return (
+    <ImageMarkup
+      src="/invoice.png"
+      tools={['select', 'redact', 'crop']}
+      defaultTool="redact"
+    />
+  );
+}
 ```
 
-### Export from your own button
+### 6. Use your brand colors
+
+```tsx
+import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
+
+export function BrandExample() {
+  return (
+    <ImageMarkup
+      src="/mockup.png"
+      colors={['#7c3aed', '#db2777', '#0891b2', '#111111']}
+      theme="dark"
+      style={{ height: '80vh' }}
+    />
+  );
+}
+```
+
+![The editor with the dark theme](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.1/docs/dark.png)
+
+### 7. Control the editor from your own buttons
 
 ```tsx
 import { useRef } from 'react';
 import { ImageMarkup, type ImageMarkupHandle } from '@fullstackcolombia/react-image-markup';
 
-export function WithRef() {
+export function RefExample() {
   const editor = useRef<ImageMarkupHandle>(null);
+
   const download = async () => {
-    const url = await editor.current?.toDataURL({ type: 'image/jpeg', quality: 0.9, maxWidth: 1600 });
-    if (url) Object.assign(document.createElement('a'), { href: url, download: 'image.jpg' }).click();
+    const url = await editor.current?.toDataURL({ type: 'image/jpeg', quality: 0.9 });
+    if (!url) return;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'annotated.jpg';
+    link.click();
   };
+
   return (
     <>
       <ImageMarkup ref={editor} src="/photo.jpg" />
+      <button onClick={() => editor.current?.undo()}>Undo</button>
+      <button onClick={() => editor.current?.clear()}>Clear</button>
       <button onClick={download}>Download</button>
     </>
   );
 }
 ```
 
-### Export without the editor
+### 8. Show annotations without editing
+
+```tsx
+import { ImageMarkup, type MarkupDocument } from '@fullstackcolombia/react-image-markup';
+
+export function ViewerExample({ src, markup }: { src: string; markup: MarkupDocument }) {
+  return <ImageMarkup src={src} value={markup} readOnly />;
+}
+```
+
+### 9. Create an image without showing the editor
+
+`renderMarkup` applies a saved document to an image. It is useful for thumbnails and downloads.
 
 ```ts
 import { renderMarkup, type MarkupDocument } from '@fullstackcolombia/react-image-markup';
 
-export const thumbnail = (src: string, markup: MarkupDocument) =>
-  renderMarkup(src, markup, { type: 'image/webp', maxWidth: 320 });
+export function createThumbnail(src: string, markup: MarkupDocument): Promise<Blob> {
+  return renderMarkup(src, markup, { type: 'image/webp', quality: 0.8, maxWidth: 320 });
+}
 ```
 
-It runs in the browser, since it needs a canvas.
+It runs in the browser because it needs a canvas; it does not run in Node.js.
 
-### Next.js (App Router)
-
-Import the stylesheet in `app/layout.tsx` and use the editor from a client component:
+### 10. Add annotations from code
 
 ```tsx
+import { ImageMarkup, createDocument, type MarkupDocument } from '@fullstackcolombia/react-image-markup';
+
+const initial: MarkupDocument = {
+  ...createDocument(),
+  shapes: [
+    {
+      id: 'total',
+      type: 'rect',
+      x: 40,
+      y: 60,
+      width: 220,
+      height: 80,
+      fill: null,
+      stroke: '#e5484d',
+      strokeWidth: 4,
+      opacity: 1,
+    },
+  ],
+};
+
+export function PrefilledExample() {
+  return <ImageMarkup src="/invoice.png" defaultValue={initial} />;
+}
+```
+
+## ▲ Next.js (App Router)
+
+Import the stylesheet in the root layout:
+
+```tsx
+// app/layout.tsx
+import type { ReactNode } from 'react';
+import '@fullstackcolombia/react-image-markup/styles.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Then use the editor from a client component, because `onSave` is a function:
+
+```tsx
+// app/editor/page.tsx
 'use client';
+
 import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
 
-export default function Page() {
+export default function EditorPage() {
   return <ImageMarkup src="/screenshot.png" onSave={({ blob }) => console.log(blob.size)} />;
 }
 ```
 
-## Props
+You do not need `dynamic(..., { ssr: false })`.
+
+## 📋 API reference
+
+### `<ImageMarkup>` props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `src` | `string \| Blob` | required | URL, data URL, `File` or `Blob` |
-| `value` | `MarkupDocument` | | Controlled document. A value other than the last one emitted restarts the undo history |
+| `src` | `string \| Blob` | **Required** | URL, data URL, `File` or `Blob` |
+| `value` | `MarkupDocument` | – | Controlled document. A value other than the last one emitted restarts the undo history |
 | `defaultValue` | `MarkupDocument` | empty | Initial document when uncontrolled |
-| `onChange` | `(doc) => void` | | Once per finished action |
-| `onSave` | `({ blob, document }) => void \| Promise<void>` | | Shows the Save button |
-| `onError` | `(error: Error) => void` | | Loading and export failures |
-| `tools` | `ToolId[]` | all | Order and subset of the toolbar. `crop` also brings the Rotate button |
+| `onChange` | `(doc: MarkupDocument) => void` | – | Called once per finished action |
+| `onSave` | `({ blob, document }) => void \| Promise<void>` | – | Called by the Save button. Without it, the button is not shown |
+| `onError` | `(error: Error) => void` | – | Called when loading, exporting or saving fails |
+| `tools` | `ToolId[]` | all | Tools to show, in order |
 | `defaultTool` | `ToolId` | `'arrow'` | Tool selected at start |
-| `colors` | `string[]` | 8 colors | Palette |
-| `exportOptions` | `ExportOptions` | PNG | `type`, `quality` and `maxWidth` used by Save |
-| `theme` | `'light' \| 'dark' \| 'auto'` | `'auto'` | |
-| `locale` | `'en' \| 'es'` | `'en'` | |
-| `labels` | `Partial<Labels>` | | Override any text or add a language |
+| `colors` | `string[]` | 8 colors | Color palette |
+| `exportOptions` | `ExportOptions` | PNG, full size | Format used by the Save button |
+| `theme` | `'light' \| 'dark' \| 'auto'` | `'auto'` | `auto` follows the operating system |
+| `locale` | `'en' \| 'es'` | `'en'` | Interface language |
+| `labels` | `Partial<Labels>` | – | Replaces any interface text |
 | `readOnly` | `boolean` | `false` | View and zoom only |
-| `crossOrigin` | `'anonymous' \| 'use-credentials'` | | Needed to export images from another origin |
-| `className`, `style` | | | Applied to the root element |
+| `crossOrigin` | `'anonymous' \| 'use-credentials'` | – | Needed to export images from another origin |
+| `className` | `string` | – | Added to the root element |
+| `style` | `CSSProperties` | – | Applied to the root element |
 
-`ToolId`: `select`, `arrow`, `line`, `rect`, `ellipse`, `pen`, `highlighter`, `text`, `step`,
-`redact`, `pixelate`, `crop`.
+### Ref methods
 
-### Ref
+| Method | Returns | Description |
+|---|---|---|
+| `toBlob(options?)` | `Promise<Blob>` | Annotated image as a file |
+| `toDataURL(options?)` | `Promise<string>` | Annotated image as a data URL |
+| `getDocument()` | `MarkupDocument` | Current document |
+| `undo()` / `redo()` | `void` | Move through the history |
+| `clear()` | `void` | Removes every shape, as one undoable step |
 
-`toBlob(options?)`, `toDataURL(options?)`, `getDocument()`, `undo()`, `redo()`, `clear()`.
+### `ExportOptions`
 
-### Document
+| Option | Type | Description |
+|---|---|---|
+| `type` | `'image/png' \| 'image/jpeg' \| 'image/webp'` | Output format |
+| `quality` | `number` | From 0 to 1, for JPEG and WebP |
+| `maxWidth` | `number` | Scales the result down to this width, in pixels |
+
+The ref methods start from the `exportOptions` prop; the options you pass to them take priority.
+
+### Functions
+
+| Function | Description |
+|---|---|
+| `renderMarkup(src, document, options?)` | Returns a `Promise<Blob>` without showing the editor |
+| `createDocument()` | Returns an empty document |
+
+### Types
+
+```ts
+import type {
+  ExportOptions,
+  ImageMarkupHandle,
+  ImageMarkupProps,
+  Labels,
+  MarkupDocument,
+  Shape,
+  ToolId,
+} from '@fullstackcolombia/react-image-markup';
+```
+
+## 💾 The markup document
 
 ```ts
 interface MarkupDocument {
@@ -176,39 +446,57 @@ interface MarkupDocument {
 }
 ```
 
-Coordinates are pixels of the original image, so a document does not depend on screen size or zoom.
-Create an empty one with `createDocument()`.
+- It is plain JSON: store it in a `jsonb` column, a file or `localStorage`.
+- Coordinates are pixels of the **original image**, so the document does not depend on the screen size or zoom.
+- The original image is never modified. Cropping and rotating can be undone or changed later.
 
-## Hiding sensitive data
+## 🔒 Hiding sensitive data
 
-Use **Redact**, not Pixelate. Pixelation is a visual effect: short texts and numbers can sometimes be
-recovered from it.
+Use **Redact**, not Pixelate. Short texts and numbers can sometimes be recovered from a pixelated
+image.
 
-Redaction protects the **exported image** only. The original image and the document still contain
-everything, so do not send them to people who should not see the hidden data.
+> **Important:** redaction protects the **exported image** only. The original image and the JSON
+> document do not hide anything, so do not send them to people who should not see that data.
 
-## Images from another origin
+## 🌐 Images from another origin
 
-Browsers block exporting images from other origins unless the server allows it. Send
-`Access-Control-Allow-Origin` from the image server and set `crossOrigin="anonymous"`. Otherwise the
-export fails with an `ImageMarkupError`:
+Browsers block exporting an image from another domain unless its server allows it:
 
-```ts
-import { ImageMarkupError } from '@fullstackcolombia/react-image-markup';
+1. The image server must send the `Access-Control-Allow-Origin` header.
+2. Set `crossOrigin="anonymous"` on the editor.
 
-export function explain(error: Error) {
-  if (error instanceof ImageMarkupError && error.code === 'tainted-canvas') {
-    return 'This image server does not allow exporting.';
-  }
-  return error.message;
+Failures are reported as an `ImageMarkupError` with a `code`:
+
+```tsx
+import { ImageMarkup, ImageMarkupError } from '@fullstackcolombia/react-image-markup';
+
+export function CrossOriginExample() {
+  return (
+    <ImageMarkup
+      src="https://cdn.example.com/photo.jpg"
+      crossOrigin="anonymous"
+      onSave={({ blob }) => console.log(blob.size)}
+      onError={(error) => {
+        if (error instanceof ImageMarkupError && error.code === 'tainted-canvas') {
+          alert('The image server does not allow exporting this image.');
+        }
+      }}
+    />
+  );
 }
 ```
 
-Codes: `load-failed`, `tainted-canvas`, `export-failed`, `unsupported-environment`.
+| Code | Meaning |
+|---|---|
+| `load-failed` | The image could not be loaded |
+| `tainted-canvas` | The image server does not allow exporting |
+| `export-failed` | The browser could not create the file |
+| `unsupported-environment` | There is no canvas, for example in Node.js |
 
-## Styling
+## 🎨 Theming
 
-The editor is 560px tall by default. Change it with `style`, `className` or these variables:
+The editor is 560px tall by default. Change its size and look with `style`, `className` or CSS
+variables:
 
 ```css
 .my-editor {
@@ -218,28 +506,72 @@ The editor is 560px tall by default. Change it with `style`, `className` or thes
 }
 ```
 
-Also available: `--rim-bg`, `--rim-surface`, `--rim-stage`, `--rim-fg`, `--rim-muted`,
-`--rim-border`, `--rim-hover`, `--rim-accent-fg`, `--rim-danger`.
+| Variable | Used for | Light value |
+|---|---|---|
+| `--rim-accent` | Active tool and main buttons | `#2563eb` |
+| `--rim-accent-fg` | Text and icons over the accent | `#ffffff` |
+| `--rim-bg` | Main background | `#ffffff` |
+| `--rim-surface` | Toolbar | `#f6f8fa` |
+| `--rim-stage` | Area around the image | `#eceef1` |
+| `--rim-fg` | Text and icons | `#1f2328` |
+| `--rim-muted` | Secondary text | `#59636e` |
+| `--rim-border` | Borders | `#d8dee4` |
+| `--rim-hover` | Buttons under the pointer | `#eaeef2` |
+| `--rim-danger` | Errors and delete | `#c62a2f` |
+| `--rim-radius` | Rounded corners | `10px` |
 
-## Keyboard
+## 🌍 Languages
 
-Shortcuts work only while the focus is inside the editor.
+Use `locale="es"` for Spanish. For any other language, or to change a single text, use `labels`:
 
-| Key | Action | Key | Action |
-|---|---|---|---|
-| `V` | Select | `T` | Text |
-| `A` | Arrow | `N` | Numbered step |
-| `L` | Line | `B` | Redact |
-| `R` | Rectangle | `X` | Pixelate |
-| `O` | Ellipse | `C` | Crop |
-| `P` | Pen | `H` | Highlighter |
+```tsx
+import { ImageMarkup } from '@fullstackcolombia/react-image-markup';
 
-`J` / `K` select the next or previous shape · `Enter` edit the selected text or apply the crop ·
-`Ctrl/Cmd+Enter` confirm the text · `Ctrl/Cmd+Z` undo · `Ctrl/Cmd+Shift+Z` or `Ctrl+Y` redo ·
-`Ctrl/Cmd+D` duplicate · `Delete` remove · arrows move (`Shift` for 10px) · `Shift` while drawing
-keeps proportions or 45° angles · `Ctrl/Cmd+wheel` zoom · `Space`+drag pan · `Esc` cancel.
+export function PortugueseExample() {
+  return (
+    <ImageMarkup
+      src="/screenshot.png"
+      labels={{ arrow: 'Seta', text: 'Texto', crop: 'Cortar', save: 'Salvar' }}
+    />
+  );
+}
+```
 
-## Migrating from marker.js 2
+Texts that you do not replace stay in the language set by `locale`. The `Labels` type lists them all.
+
+## ⌨ Keyboard shortcuts
+
+They work only while the focus is inside the editor. The key of each tool is in the [tools table](#-tools).
+
+| Keys | Action |
+|---|---|
+| `Ctrl/Cmd` + `Z` | Undo |
+| `Ctrl/Cmd` + `Shift` + `Z`, or `Ctrl` + `Y` | Redo |
+| `J` / `K` | Select the next or previous shape |
+| Arrow keys | Move the selected shape (`Shift` moves it 10px) |
+| `Ctrl/Cmd` + `D` | Duplicate |
+| `Delete` | Delete the selected shape |
+| `Enter` | Edit the selected text, or apply the crop |
+| `Ctrl/Cmd` + `Enter` | Confirm the text |
+| `Shift` while drawing | Keep proportions, or 45° angles |
+| `Ctrl/Cmd` + wheel | Zoom |
+| `Space` + drag | Move around the image |
+| `Esc` | Cancel |
+
+## 🛠 Troubleshooting
+
+**The editor has no styles.** Import `@fullstackcolombia/react-image-markup/styles.css` once in your app.
+
+**Saving fails with an image from another domain.** See [Images from another origin](#-images-from-another-origin).
+
+**There is no Save button.** It appears only when you pass `onSave`.
+
+**Undo stops working in controlled mode.** Pass back the document exactly as `onChange` gave it to
+you. If its content changes, it counts as a new document and restarts the history.
+
+**The editor is too tall or too short.** Set a height, for example `style={{ height: '70vh' }}`.
+
+## 🔁 Migrating from marker.js 2
 
 | marker.js 2 | react-image-markup |
 |---|---|
@@ -250,7 +582,10 @@ keeps proportions or 45° angles · `Ctrl/Cmd+wheel` zoom · `Space`+drag pan ·
 
 Saved marker.js states use a different format and are not converted automatically.
 
-## Contributing
+## 🤝 Contributing
+
+Report bugs and suggest ideas in [GitHub issues](https://github.com/fullstackcolombia/react-image-markup/issues).
+To work on the code:
 
 ```bash
 npm install
@@ -258,8 +593,13 @@ npm test
 npm run build
 ```
 
-Bugs and ideas: [GitHub issues](https://github.com/fullstackcolombia/react-image-markup/issues).
+## 📄 License
 
-## License
+MIT © [FullStack Colombia](https://fullstackcolombia.com)
 
-[MIT](./LICENSE) © [FullStack Colombia](https://fullstackcolombia.com)
+---
+
+<div align="center">
+  <p>Made with ❤️ by <a href="https://fullstackcolombia.com">FullStack Colombia</a></p>
+  <p>Also by us: <a href="https://www.npmjs.com/package/@fullstackcolombia/roseselect">RoseSelector</a>, an azimuth and compass selector for React</p>
+</div>

@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.1
+
+- Complete documentation: more examples, API reference, theming, languages and troubleshooting.
+- Screenshots are included in the package.
+
 ## 0.1.0
 
 First release.
