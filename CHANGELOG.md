@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.2
+
+- Live demo linked from the documentation.
+
 ## 0.1.1
 
 - Complete documentation: more examples, API reference, theming, languages and troubleshooting.

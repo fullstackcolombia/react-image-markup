@@ -5,7 +5,11 @@ Anota imágenes en React: flechas, texto, figuras, pasos numerados, ocultar dato
 
 [English](./README.md)
 
-![El editor con una flecha, un recuadro, una nota y una cifra oculta](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.1/docs/preview.png)
+![El editor con una flecha, un recuadro, una nota y una cifra oculta](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.2/docs/preview.png)
+
+## DEMO
+
+Pruébalo en tu navegador: **[probar-plugins.vercel.app/react-image-markup](https://probar-plugins.vercel.app/react-image-markup)**
 
 ## Por qué usarlo
 

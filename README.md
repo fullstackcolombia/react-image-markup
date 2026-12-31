@@ -9,13 +9,18 @@ sensitive data, crop and rotate, then export the result or save it as JSON to ed
 ![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-![Editor with an arrow, a box, a note, numbered steps and a redacted figure](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.1/docs/preview.png)
+![Editor with an arrow, a box, a note, numbered steps and a redacted figure](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.2/docs/preview.png)
 
 MIT licensed. No watermark, no account, no runtime dependencies.
 Documentación en español: [README.es.md](https://github.com/fullstackcolombia/react-image-markup/blob/main/README.es.md)
 
+## 🎮 DEMO
+
+Try it in your browser: **[probar-plugins.vercel.app/react-image-markup](https://probar-plugins.vercel.app/react-image-markup)**
+
 ## 📚 Contents
 
+- [DEMO](#-demo)
 - [Features](#-features)
 - [Installation](#-installation)
 - [Quick start](#-quick-start)
@@ -254,7 +259,7 @@ export function BrandExample() {
 }
 ```
 
-![The editor with the dark theme](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.1/docs/dark.png)
+![The editor with the dark theme](https://unpkg.com/@fullstackcolombia/react-image-markup@0.1.2/docs/dark.png)
 
 ### 7. Control the editor from your own buttons
 
@@ -601,5 +606,5 @@ MIT © [FullStack Colombia](https://fullstackcolombia.com)
 
 <div align="center">
   <p>Made with ❤️ by <a href="https://fullstackcolombia.com">FullStack Colombia</a></p>
-  <p>Also by us: <a href="https://www.npmjs.com/package/@fullstackcolombia/roseselect">RoseSelector</a>, an azimuth and compass selector for React</p>
+  <p>Also by us: <a href="https://www.npmjs.com/package/@fullstackcolombia/react-mentions-input">react-mentions-input</a>, @mentions and #tags in text boxes · <a href="https://www.npmjs.com/package/@fullstackcolombia/roseselect">RoseSelector</a>, an azimuth and compass selector for React</p>
 </div>

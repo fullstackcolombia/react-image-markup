@@ -1,6 +1,6 @@
 {
   "name": "@fullstackcolombia/react-image-markup",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Annotate images in React: arrows, text, boxes, highlighter, redaction, pixelation and cropping. Zero dependencies.",
   "keywords": [
     "react",
